@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <title>Willst du mein Valentin sein? 💖</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      background: linear-gradient(135deg, #ffd6e8, #fff);
+      font-family: 'Segoe UI', sans-serif;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      overflow: hidden;
+    }
+
+    .card {
+      background: white;
+      padding: 30px;
+      border-radius: 20px;
+      text-align: center;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+      max-width: 350px;
+      width: 90%;
+    }
+
+    .cute {
+      font-size: 80px;
+      margin-bottom: 10px;
+    }
+
+    h1 {
+      color: #e91e63;
+      margin-bottom: 30px;
+    }
+
+    button {
+      padding: 15px 25px;
+      font-size: 18px;
+      border: none;
+      border-radius: 12px;
+      cursor: pointer;
+      transition: transform 0.2s;
+    }
+
+    #yes {
+      background: #4caf50;
+      color: white;
+      width: 100%;
+    }
+
+    #yes:hover {
+      transform: scale(1.05);
+    }
+
+    #no {
+      background: #f44336;
+      color: white;
+      position: absolute;
+    }
+
+    .message {
+      margin-top: 20px;
+      color: #555;
+      font-size: 14px;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="card">
+    <div class="cute">🥺💖</div>
+    <h1>Willst du mein Valentin sein?</h1>
+
+    <button id="yes" onclick="sayYes()">Ja 💕</button>
+
+    <p class="message" id="msg"></p>
+  </div>
+
+  <button id="no" onmouseover="moveNo()">Nein 😭</button>
+
+  <script>
+    const noBtn = document.getElementById("no");
+    const msg = document.getElementById("msg");
+
+    function moveNo() {
+      const x = Math.random() * (window.innerWidth - 100);
+      const y = Math.random() * (window.innerHeight - 50);
+      noBtn.style.left = x + "px";
+      noBtn.style.top = y + "px";
+
+      const texts = [
+        "Ey 😭",
+        "Nicht fair!",
+        "Versuch’s nochmal 😏",
+        "Bitteeee 🥺",
+        "Du kannst nicht Nein sagen!"
+      ];
+      msg.textContent = texts[Math.floor(Math.random() * texts.length)];
+    }
+
+    function sayYes() {
+      document.body.innerHTML = `
+        <div style="
+          display:flex;
+          justify-content:center;
+          align-items:center;
+          height:100vh;
+          flex-direction:column;
+          background: linear-gradient(135deg, #ffb6c1, #fff);
+          font-family: 'Segoe UI', sans-serif;
+          text-align:center;">
+          <h1 style="color:#e91e63;font-size:40px;">YAYYYY!! 🎉💖</h1>
+          <p style="font-size:22px;">Bestes Ja ever 😍</p>
+        </div>
+      `;
+    }
+
+    // Startposition vom Nein-Button
+    moveNo();
+  </script>
+
+</body>
+</html>
